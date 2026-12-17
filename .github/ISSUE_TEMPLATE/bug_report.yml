@@ -1,0 +1,44 @@
+name: 🐛 Bug report
+description: Report a problem with Paigam
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report! Please fill in as much detail as you can.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: When I ..., I expected ... but instead ...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce the issue?
+      placeholder: |
+        1. Start the server with `npm start`
+        2. Open `/chats/new`
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node version, OS, MongoDB version, and how you're running it (local / Vercel).
+      placeholder: "Node 22, macOS 14, MongoDB 7, local"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / output
+      description: Paste any error output or stack traces (no secrets, please).
+      render: shell
+    validations:
+      required: false

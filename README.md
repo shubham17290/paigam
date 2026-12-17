@@ -1,9 +1,14 @@
 # Paigam — Mini Project Report
 
+[![Tests](https://github.com/shubham17290/paigam/actions/workflows/ci.yml/badge.svg)](https://github.com/shubham17290/paigam/actions/workflows/ci.yml)
+[![License: ISC](https://img.shields.io/badge/license-ISC-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](https://nodejs.org)
+[![MongoDB](https://img.shields.io/badge/MongoDB-4.4%2B-green.svg)](https://www.mongodb.com)
+[![Live Demo](https://img.shields.io/badge/demo-paigam-blue.svg)](https://paigam-eight.vercel.app/chats)
+
 **Paigam** — A full‑stack WhatsApp‑style chat app built with Node.js, Express, MongoDB and EJS. CRUD, search, likes, dark/light theme, and 17 automated tests — all backed by a clean, responsive UI.
 
 🌐 **Live Demo:** https://paigam-eight.vercel.app/chats
-📄 **Full Report:** [report.md](report.md)
 
 Built as **Phase 09 — MongoDB with Express** of the Apna College Full Stack Web Development course.
 
@@ -64,7 +69,7 @@ The app serves **two interfaces from the same routes**:
 
 | Layer      | Technology                        | Purpose |
 | ---------- | --------------------------------- | ------- |
-| **Runtime** | Node.js 18+                       | JavaScript server runtime |
+| **Runtime** | Node.js 22+ (Helmet 9 / Mongoose 9 requirement) | JavaScript server runtime |
 | **Backend** | Express 5                         | HTTP server, routing, middleware |
 | **Database** | MongoDB + Mongoose 9              | Persistence, schema, validation |
 | **Views**   | EJS                               | Server‑side HTML rendering |
@@ -256,7 +261,7 @@ Express 5 automatically forwards rejected async handlers to the central error mi
 
 ## 🚀 Running Locally
 
-**Prerequisites:** Node.js 18+ and a running MongoDB instance (local `mongod`, Docker, or a MongoDB Atlas cluster).
+**Prerequisites:** Node.js 22+ and a running MongoDB instance (local `mongod`, Docker, or a MongoDB Atlas cluster).
 
 ```bash
 # 1. Install dependencies

@@ -1,1 +1,45 @@
-{"name": "paigam", "version": "1.0.0", "description": "Paigam — Professional WhatsApp‑style chat CRUD app with Express, EJS, MongoDB, and 17 automated tests. Live at: https://paigam-eight.vercel.app", "main": "server.js", "scripts": {"start": "node server.js", "seed": "node scripts/seed.js", "test": "node --test tests/chat.api.test.js"}, "keywords": ["whatsapp", "chat", "crud", "express", "ejs", "mongodb", "mongoose"], "license": "ISC"}
+{
+  "name": "paigam",
+  "version": "1.0.0",
+  "description": "Paigam — Professional WhatsApp-style chat CRUD app with Express, EJS, MongoDB, and 17 automated tests. Live at: https://paigam-eight.vercel.app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test tests/chat.api.test.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "chat",
+    "crud",
+    "express",
+    "ejs",
+    "mongodb",
+    "mongoose"
+  ],
+  "license": "ISC",
+  "author": "shubham17290",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.13.6",
+    "morgan": "^1.12.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shubham17290/paigam.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shubham17290/paigam/issues"
+  },
+  "homepage": "https://paigam-eight.vercel.app"
+}
