@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Chat — Paigam</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1 class="title">New Message</h1>
+    <p class="subtitle">Fill the form — it will be saved to the database and shown on the main page</p>
+
+    <% if (error) { %>
+      <p class="form-error" role="alert"><%= error %></p>
+    <% } %>
+
+    <form class="chat-form" action="/chats/new" method="POST">
+      <div class="field">
+        <label for="from">From</label>
+        <input
+          id="from"
+          type="text"
+          name="from"
+          placeholder="Your name"
+          value="<%= form.from || '' %>"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="to">To</label>
+        <input
+          id="to"
+          type="text"
+          name="to"
+          placeholder="Receiver's name"
+          value="<%= form.to || '' %>"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Write your message..."
+          rows="4"
+          maxlength="1000"
+          required
+        ><%= form.message || '' %></textarea>
+        <small class="char-count" id="message-count">0 / 1000</small>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Add Message</button>
+        <a class="btn btn-ghost" href="/chats">Cancel</a>
+      </div>
+    </form>
+  </main>
+  <script src="/js/chat.js" defer></script>
+</body>
+</html>

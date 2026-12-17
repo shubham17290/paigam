@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paigam Chats</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <%
+      function timeAgo(date) {
+        const seconds = Math.floor((Date.now() - new Date(date).getTime()) / 1000);
+        if (seconds < 60) return "just now";
+        const minutes = Math.floor(seconds / 60);
+        if (minutes < 60) return minutes + " min ago";
+        const hours = Math.floor(minutes / 60);
+        if (hours < 24) return hours + (hours === 1 ? " hr ago" : " hrs ago");
+        const days = Math.floor(hours / 24);
+        if (days === 1) return "Yesterday";
+        if (days < 7) return days + " days ago";
+        return new Date(date).toLocaleDateString();
+      }
+    %>
+    <h1 class="title">All Chats</h1>
+    <p class="subtitle"><% if (q) { %><%= chats.length %> result(s) for "<%= q %>"<% } else { %><%= chats.length %> messages<% } %></p>
+
+    <form class="new-chat-form" action="/chats/new" method="GET">
+      <button class="btn btn-primary" type="submit">New Chat — Add New Message</button>
+    </form>
+
+    <form class="search-form" action="/chats" method="GET" role="search">
+      <input type="search" name="q" value="<%= q %>" placeholder="Search sender, receiver or message..." aria-label="Search chats">
+      <button class="btn btn-primary btn-small" type="submit">Search</button>
+      <% if (q) { %>
+        <a class="clear-link" href="/chats">Clear</a>
+      <% } %>
+    </form>
+
+    <% if (chats.length === 0) { %>
+      <div class="empty-state">
+        <p><% if (q) { %>No chats match your search.<% } else { %>No messages yet — start a new chat above! 💬<% } %></p>
+      </div>
+    <% } %>
+
+    <% for (let chat of chats) { %>
+      <article class="chat">
+        <p class="line">From: <span class="name"><%= chat.from %></span></p>
+
+        <div class="msg">
+          <p><%= chat.message %></p>
+        </div>
+
+        <p class="line muted">Received by <span class="name"><%= chat.to %></span></p>
+
+        <div class="chat-actions">
+          <form class="like-form" action="/chats/<%= chat._id %>/like" method="POST">
+            <button class="btn btn-ghost btn-small" type="submit" aria-label="Like this message">❤️ <%= chat.likes || 0 %></button>
+          </form>
+
+          <form class="edit-form" action="/chats/<%= chat._id %>/edit" method="GET">
+            <button class="btn btn-ghost btn-small" type="submit">Edit</button>
+          </form>
+
+          <form class="delete-form" action="/chats/<%= chat._id %>?_method=DELETE" method="POST">
+            <button class="btn btn-ghost btn-small btn-danger" type="submit">Delete</button>
+          </form>
+        </div>
+
+        <footer class="meta">
+          <span>Created:
+            <time datetime="<%= chat.created_at.toISOString() %>" title="<%= chat.created_at.toString() %>"><%= timeAgo(chat.created_at) %></time>
+          </span>
+          <% if (chat.updated_at) { %>
+            <span>Updated:
+              <time datetime="<%= chat.updated_at.toISOString() %>" title="<%= chat.updated_at.toString() %>"><%= timeAgo(chat.updated_at) %></time>
+            </span>
+          <% } %>
+          <code class="id"><%= chat._id %></code>
+        </footer>
+      </article>
+    <% } %>
+  </main>
+  <script src="/js/chat.js" defer></script>
+</body>
+</html>
