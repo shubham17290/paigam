@@ -1,3 +1,5 @@
+require("dotenv").config(); // load .env before requiring app/db (they read env at load time)
+
 const app = require("./src/app");
 const connectDB = require("./src/config/db");
 
