@@ -1,15 +1,11 @@
-# 💬 Paigam — Mini Project Report
+# Paigam — Mini Project Report
 
-> **Paigam** (Hindi/Urdu for "message") — a WhatsApp-style chat application
-> built with **Express 5, EJS, and MongoDB (Mongoose)**. Create, view, edit,
-> like, search, and delete chat messages through a clean web UI — every change
-> is persisted to MongoDB and reflected instantly on the main page.
+**Paigam** — A full‑stack WhatsApp‑style chat app built with Node.js, Express, MongoDB and EJS. CRUD, search, likes, dark/light theme, and 17 automated tests — all backed by a clean, responsive UI.
 
-🌐 **Live Demo:** https://paigam-eight.vercel.app/chats ·
+🌐 **Live Demo:** https://paigam-eight.vercel.app/chats
 📄 **Full Report:** [report.md](report.md)
 
-Built as **Phase 09 — MongoDB with Express** of the Apna College Full Stack
-Web Development course.
+Built as **Phase 09 — MongoDB with Express** of the Apna College Full Stack Web Development course.
 
 ---
 
@@ -17,43 +13,25 @@ Web Development course.
 
 | Item          | Details                                        |
 | ------------- | ---------------------------------------------- |
-| Project name  | Paigam — WhatsApp-style chat app                |
-| Project type  | Mini full-stack web app (learning project)     |
-| Course phase  | Phase 09 — MongoDB with Express                |
-| Backend       | Node.js + Express 5                            |
-| Database      | MongoDB via Mongoose 9                         |
-| Frontend      | EJS server-rendered views + vanilla CSS/JS     |
-| Testing       | 17 automated API tests (`node --test` + supertest) |
-| Status        | ✅ Complete — all planned features shipped     |
+| **Project name** | Paigam — WhatsApp‑style chat app                |
+| **Project type** | Mini full‑stack web app (learning project)     |
+| **Course phase** | Phase 09 — MongoDB with Express                |
+| **Backend**    | Node.js + Express 5                            |
+| **Database**   | MongoDB via Mongoose 9                         |
+| **Frontend**   | EJS server‑rendered views + vanilla CSS/JS     |
+| **Testing**    | 17 automated API tests (`node --test` + supertest) |
+| **Status**     | ✅ Complete — all planned features shipped     |
 
 ---
 
 ## 🎯 Project Overview
 
-This project is a small but complete CRUD application that mirrors the core
-behaviour of a chat inbox. Messages have a **sender**, a **receiver**, a
-**message body**, **timestamps**, and a **like counter**. Users can browse all
-messages, search them, add new ones, edit the message text, like a message, and
-delete it — all backed by MongoDB through Mongoose.
+This project is a small but complete CRUD application that mirrors the core behaviour of a chat inbox. Messages have a **sender**, a **receiver**, a **message body**, **timestamps**, and a **like counter**. Users can browse all messages, search them, add new ones, edit the message text, like a message, and delete it — all backed by MongoDB through Mongoose.
 
 The app serves **two interfaces from the same routes**:
 
-1. **A browser UI** — server-rendered EJS pages with a WhatsApp-inspired theme.
-2. **A JSON API** — the same endpoints return structured JSON when the request
-   asks for it (`Accept: application/json` or a JSON `Content-Type`).
-
-## 🎓 Learning Objectives Demonstrated
-
-- Connecting an Express server to MongoDB with Mongoose
-- Designing a schema with required fields, trimming, length limits, and defaults
-- Implementing full CRUD with RESTful routes and controllers
-- Serving dynamic pages with EJS templates and passing data into views
-- Handling HTML forms that can only send GET/POST using `method-override`
-- Detecting JSON vs. browser requests and responding appropriately
-- Centralised error handling for validation, cast, and malformed-JSON errors
-- Securing responses with Helmet (including a Content-Security-Policy)
-- Writing automated API tests against a throwaway test database
-- Seeding a database with sample data via a standalone script
+1. **A browser UI** — server‑rendered EJS pages with a WhatsApp‑inspired theme.
+2. **A JSON API** — the same endpoints return structured JSON when the request asks for it (`Accept: application/json` or a JSON `Content-Type`).
 
 ---
 
@@ -68,13 +46,13 @@ The app serves **two interfaces from the same routes**:
 | 5 | Like a message | ✅ | ❤️ button shows the live like count (`POST /chats/:id/like`) |
 | 6 | Timestamps | ✅ | `created_at` + `updated_at`; `updated_at` refreshes on every edit |
 | 7 | Relative time display | ✅ | "just now", "2 min ago", "3 hrs ago", "Yesterday", or a date — hover for the exact time |
-| 8 | Search | ✅ | `/chats?q=...` searches sender, receiver, and message (case-insensitive) |
+| 8 | Search | ✅ | `/chats?q=...` searches sender, receiver, and message (case‑insensitive) |
 | 9 | Delete confirmation | ✅ | Browser `confirm()` dialog before a delete is submitted |
 | 10 | Empty state | ✅ | Friendly message when there are no chats, or no search results |
 | 11 | Character counter | ✅ | Live `0 / 1000` counter on both new and edit forms |
-| 12 | Server-side validation | ✅ | Required fields + 1000-character message limit, with friendly form errors |
+| 12 | Server‑side validation | ✅ | Required fields + 1000‑character message limit, with friendly form errors |
 | 13 | Consistent error responses | ✅ | JSON 400/404/500 for APIs + a styled 404 page for browsers |
-| 14 | Security headers | ✅ | Helmet with a custom Content-Security-Policy |
+| 14 | Security headers | ✅ | Helmet with a custom Content‑Security‑Policy |
 | 15 | Request logging | ✅ | Morgan (`dev` format), silenced under tests |
 | 16 | Theming | ✅ | Dark/light theme following the system preference, fully responsive |
 | 17 | Sample data seeding | ✅ | `npm run seed` inserts seven sample chats |
@@ -86,18 +64,16 @@ The app serves **two interfaces from the same routes**:
 
 | Layer      | Technology                        | Purpose |
 | ---------- | --------------------------------- | ------- |
-| Runtime    | Node.js 18+                       | JavaScript server runtime |
-| Backend    | Express 5                         | HTTP server, routing, middleware |
-| Database   | MongoDB + Mongoose 9              | Persistence, schema, validation |
-| Views      | EJS                               | Server-side HTML rendering |
-| Forms      | `method-override`                 | Enables PUT/DELETE from HTML forms via `?_method=` |
-| Security   | Helmet                            | Secure HTTP headers + Content-Security-Policy |
-| Logging    | Morgan                            | HTTP request logging |
-| Testing    | `node:test` + Supertest           | Automated API test suite |
+| **Runtime** | Node.js 18+                       | JavaScript server runtime |
+| **Backend** | Express 5                         | HTTP server, routing, middleware |
+| **Database** | MongoDB + Mongoose 9              | Persistence, schema, validation |
+| **Views**   | EJS                               | Server‑side HTML rendering |
+| **Forms**   | `method-override`                 | Enables PUT/DELETE from HTML forms via `?_method=` |
+| **Security** | Helmet                            | Secure HTTP headers + Content‑Security‑Policy |
+| **Logging** | Morgan                            | HTTP request logging |
+| **Testing** | `node:test` + Supertest           | Automated API test suite |
 
-**Dependencies:** `ejs ^7.0.2`, `express ^5.3.0`, `helmet ^9.0.0`,
-`method-override ^3.0.0`, `mongoose ^9.13.6`, `morgan ^1.12.1`
-(dev: `supertest ^7.3.2`).
+**Dependencies:** `ejs ^7.0.2`, `express ^5.3.0`, `helmet ^9.0.0`, `method-override ^3.0.0`, `mongoose ^9.13.6`, `morgan ^1.12.1` (dev: `supertest ^7.3.2`).
 
 ---
 
@@ -131,21 +107,12 @@ Browser / API client
    EJS view (HTML)  or  JSON response
 ```
 
-**Request flow example — adding a message from the form:**
-
-1. The user submits `POST /chats/new` with the form body.
-2. `express.urlencoded()` parses the body.
-3. `createChatFromForm` calls `Chat.create(...)`.
-4. Mongoose validates the fields and writes the document to MongoDB.
-5. On success the user is redirected to `/chats`; on a validation error the
-   form is re-rendered with a 400 status and the entered values preserved.
-
 ---
 
 ## 📁 Project Structure
 
 ```text
-├── server.js                          # Entry point: connect DB + start listening
+├── server.js                          # Entry point: connect DB + listen
 ├── package.json                       # Scripts and dependencies
 ├── .env.example                       # Environment variable template
 ├── scripts/
@@ -165,11 +132,11 @@ Browser / API client
 │   ├── views/
 │   │   ├── index.ejs                  # Chat list, search, likes, edit/delete
 │   │   ├── new.ejs                    # New-message form
-│   │   ├── edit.ejs                   # Edit form (read-only From/To)
+│   │   ├── edit.ejs                   # Edit form (read‑only From/To)
 │   │   └── 404.ejs                    # Styled 404 page
 │   └── public/
 │       ├── css/
-│       │   └── style.css              # WhatsApp-inspired responsive theme
+│       │   └── style.css              # WhatsApp‑inspired responsive theme
 │       └── js/
 │           └── chat.js                # Character counter + delete confirmation
 └── tests/
@@ -215,13 +182,13 @@ Example document:
 | GET    | `/`               | Health check — responds `working root`                             |
 | GET    | `/chats`          | List chats (HTML), or JSON with `Accept: application/json`; supports `?q=` search |
 | GET    | `/chats/new`      | New-message form                                                   |
-| POST   | `/chats/new`      | Create from form → redirect to `/chats` (400 + re-rendered form when invalid) |
+| POST   | `/chats/new`      | Create from form → redirect to `/chats` (400 + re‑rendered form when invalid) |
 | POST   | `/chats`          | Create from JSON body → `201`                                      |
 | GET    | `/chats/:id`      | Get one chat as JSON (404 if missing, 400 if the id is invalid)    |
-| GET    | `/chats/:id/edit` | Edit form, pre-filled (From/To read-only)                          |
+| GET    | `/chats/:id/edit` | Edit form, pre‑filled (From/To read‑only)                          |
 | PUT    | `/chats/:id`      | Update (JSON, or form via `?_method=PUT`); refreshes `updated_at`  |
 | DELETE | `/chats/:id`      | Delete (JSON, or form via `?_method=DELETE`)                       |
-| POST   | `/chats/:id/like` | Add a ❤️ like — JSON response, or form redirect back to `/chats`    |
+| POST   | `/chats/:id/like` | Add a ❤️ like — JSON response, or form redirect back to `/chats`   |
 
 ### JSON request example
 
@@ -240,8 +207,7 @@ curl -X POST http://localhost:8080/chats \
 }
 ```
 
-List responses additionally include `count`. Error responses always use the
-shape `{ "success": false, "message": "..." }`.
+List responses additionally include `count`. Error responses always use the shape `{ "success": false, "message": "..." }`.
 
 ---
 
@@ -251,23 +217,20 @@ shape `{ "success": false, "message": "..." }`.
 | ---- | ----- | ------------- |
 | Chat list | `/chats` | Search bar, message cards, ❤️ like count, Edit/Delete buttons, relative timestamps, empty state |
 | New chat | `/chats/new` | Form with From, To, Message + live character counter |
-| Edit chat | `/chats/:id/edit` | Pre-filled form with read-only From/To and an editable message |
+| Edit chat | `/chats/:id/edit` | Pre‑filled form with read‑only From/To and an editable message |
 | Not found | any unknown route | Styled 404 page with a "Back to Chats" button |
 
-The UI is fully responsive, follows the system dark/light preference, and uses
-external CSS/JS files (required by the Helmet Content-Security-Policy, which
-blocks inline scripts and handlers).
+The UI is fully responsive, follows the system dark/light preference, and uses external CSS/JS files (required by the Helmet Content‑Security‑Policy, which blocks inline scripts and handlers).
 
 ---
 
 ## ⚙️ Validation & Error Handling
 
-All validation is enforced **server-side** (the `required`/`maxlength` HTML
-attributes are only a convenience):
+All validation is enforced **server‑side** (the `required`/`maxlength` HTML attributes are only a convenience):
 
 | Situation | Status | Response |
 | --------- | ------ | -------- |
-| Missing `from` / `to` / `message` | `400` | JSON error, or the form re-rendered with a friendly message |
+| Missing `from` / `to` / `message` | `400` | JSON error, or the form re‑rendered with a friendly message |
 | Message longer than 1000 characters | `400` | Same as above |
 | Malformed JSON body | `400` | `Invalid JSON in request body` |
 | Invalid MongoDB ObjectId | `400` | `Invalid <field>: <value>` (JSON) or 404 page (browser) |
@@ -275,33 +238,25 @@ attributes are only a convenience):
 | Unknown route | `404` | JSON for API clients, styled page for browsers |
 | Unexpected server error | `500` | `Internal server error` (details logged to the console) |
 
-Express 5 automatically forwards rejected async handlers to the central error
-middleware, so no route needs its own try/catch boilerplate.
+Express 5 automatically forwards rejected async handlers to the central error middleware, so no route needs its own try/catch boilerplate.
 
 ---
 
 ## 🔒 Security & Quality
 
-- **Helmet** sets secure HTTP headers, including a Content-Security-Policy that
-  only allows same-origin assets (plus `data:` images for the emoji favicon).
-- **External JS** (`/js/chat.js`) is used for the character counter and delete
-  confirmation because inline scripts are blocked by the CSP.
-- **Search input is escaped** before being used in a MongoDB `$regex`, so regex
-  special characters like `(` cannot crash the query.
-- **Validation lives in the schema**, so it applies equally to form and JSON
-  requests.
-- **JSON vs. HTML detection** uses request headers (`Content-Type` / `Accept`),
-  which also works for body-less requests such as DELETE.
-- **Tests use a dedicated database** (`whatsapp_test`) that is dropped
-  afterwards — real data is never touched.
+- **Helmet** sets secure HTTP headers, including a Content‑Security‑Policy that only allows same‑origin assets (plus `data:` images for the emoji favicon).
+- **External JS** (`/js/chat.js`) is used for the character counter and delete confirmation because inline scripts are blocked by the CSP.
+- **Search input is escaped** before being used in a MongoDB `$regex`, so regex special characters like `(` cannot crash the query.
+- **Validation lives in the schema**, so it applies equally to form and JSON requests.
+- **JSON vs. HTML detection** uses request headers (`Content-Type` / `Accept`), which also works for body‑less requests such as DELETE.
+- **Tests use a dedicated database** (`whatsapp_test`) that is dropped afterwards — real data is never touched.
 - **Morgan logging is disabled** when `NODE_ENV=test` to keep test output clean.
 
 ---
 
 ## 🚀 Running Locally
 
-**Prerequisites:** Node.js 18+ and a running MongoDB instance (local `mongod`,
-Docker, or a MongoDB Atlas cluster).
+**Prerequisites:** Node.js 18+ and a running MongoDB instance (local `mongod`, Docker, or a MongoDB Atlas cluster).
 
 ```bash
 # 1. Install dependencies
@@ -316,12 +271,10 @@ npm run seed
 
 # 4. Start the server
 npm start
-```
 
 Then open **http://localhost:8080/chats**
 
-> ⚠️ `npm run seed` deletes any existing chats before inserting the seven
-> sample messages.
+> ⚠️ `npm run seed` deletes any existing chats before inserting the seven sample messages.
 
 ### Environment Variables
 
@@ -329,7 +282,7 @@ Then open **http://localhost:8080/chats**
 | ----------- | ------------------------------------ | ----------- |
 | `PORT`      | `8080`                               | Server port |
 | `MONGO_URI` | `mongodb://127.0.0.1:27017/whatsapp` | MongoDB connection string |
-| `TEST_MONGO_URI` | `mongodb://127.0.0.1:27017/whatsapp_test` | Test-only database (optional override) |
+| `TEST_MONGO_URI` | `mongodb://127.0.0.1:27017/whatsapp_test` | Test‑only database (optional override) |
 
 ---
 
@@ -342,42 +295,41 @@ npm test
 Runs the automated API suite (`node --test` + Supertest) — **17 tests** covering:
 
 - Root health check and Helmet security headers
-- JSON and styled-page 404 responses for unknown routes
+- JSON and styled‑page 404 responses for unknown routes
 - Empty state rendering
 - Create via JSON (`201`, timestamps, `likes = 0`) and via form (redirect)
-- Validation failures (empty fields, over-long message) and malformed JSON
+- Validation failures (empty fields, over‑long message) and malformed JSON
 - Get one chat, missing chat (`404`), and invalid id (`400`)
-- New-message form rendering with the character counter and external JS
-- Search filtering, including regex-special characters
-- Relative time, like button, and delete-confirmation wiring on the main page
-- Edit form pre-fill and read-only From/To fields
+- New‑message form rendering with the character counter and external JS
+- Search filtering, including regex‑special characters
+- Relative time, like button, and delete‑confirmation wiring on the main page
+- Edit form pre‑fill and read‑only From/To fields
 - Update via form (`updated_at` refreshes, `created_at` is preserved)
 - Update error paths (invalid form, missing chat, invalid id)
 - Likes via form and JSON, including missing/invalid ids
 - Delete via form and JSON, including missing/invalid ids
 
-> Requires MongoDB to be running. The suite uses the **`whatsapp_test`**
-> database and drops it afterwards — your real data is never touched. Override
-> the database with `TEST_MONGO_URI` if needed.
+> Requires MongoDB to be running. The suite uses the **`whatsapp_test`** database and drops it afterwards — your real data is never touched. Override the database with `TEST_MONGO_URI` if needed.
 
 ---
 
 ## 🌐 Deployment
 
-**Live:** https://paigam-eight.vercel.app/chats (Vercel, serverless)
+1. Create a free cluster on [MongoDB Atlas](https://www.mongodb.com/atlas), create a DB user, and allow network access (`0.0.0.0/0` for most PaaS deploys).
+2. Deploy this repo on [Render](https://render.com) / Railway as a Web Service with start command `npm start`.
+3. Set environment variables `MONGO_URI` (your Atlas connection string) and `PORT` (usually provided by the platform).
 
-1. Create a free cluster on [MongoDB Atlas](https://www.mongodb.com/atlas),
-   create a DB user, and allow network access (`0.0.0.0/0` for most PaaS
-   deploys).
-2. **Vercel (current production):** the repo is Git-connected, so every push
-   to `main` deploys automatically. `vercel.json` treats `src/app.js` as the
-   Express function and bundles `src/**` (views + static assets). Set the
-   `MONGO_URI` environment variable in the Vercel project settings — without
-   it the app falls back to `127.0.0.1` and fails. The MongoDB connection is
-   cached/lazily opened per serverless invocation.
-3. **Render/Railway (alternative):** deploy as a Web Service with start
-   command `npm start` and the same `MONGO_URI` environment variable
-   (`PORT` is provided by the platform).
+Then open **http://localhost:8080/chats**
+
+> ⚠️ `npm run seed` deletes any existing chats before inserting the seven sample messages.
+
+### Environment Variables
+
+| Variable    | Default                              | Description |
+| ----------- | ------------------------------------ | ----------- |
+| `PORT`      | `8080`                               | Server port |
+| `MONGO_URI` | `mongodb://127.0.0.1:27017/whatsapp` | MongoDB connection string |
+| `TEST_MONGO_URI` | `mongodb://127.0.0.1:27017/whatsapp_test` | Test‑only database (optional override) |
 
 ---
 
@@ -388,7 +340,7 @@ Runs the automated API suite (`node --test` + Supertest) — **17 tests** coveri
 - [x] Search chats by sender / receiver / message
 - [x] Empty state when there are no chats
 - [x] Character counter on the message form
-- [x] Read-only From/To in the edit form (only the message is editable)
+- [x] Read‑only From/To in the edit form (only the message is editable)
 - [x] Automated API tests
 - [x] Likes on messages
 - [x] Central error handling + styled 404 page
@@ -400,33 +352,25 @@ Runs the automated API suite (`node --test` + Supertest) — **17 tests** coveri
 - No authentication — anyone who can reach the app can edit or delete chats.
 - Likes are not tied to users; the counter only increments.
 - No pagination — the list renders every matching chat.
-- No real-time updates (no WebSocket layer); refresh to see new messages.
-- Editing is limited to the message text by design; From/To are read-only.
+- No real‑time updates (no WebSocket layer); refresh to see new messages.
+- Editing is limited to the message text by design; From/To are read‑only.
 
 ---
 
 ## 📚 Key Learnings
 
-This phase brought together everything from the earlier Express and MongoDB
-phases into one coherent application:
+This phase brought together everything from the earlier Express and MongoDB phases into one coherent application:
 
-1. **Mongoose schemas are the source of truth** for validation, defaults, and
-   data shape.
-2. **One route set can serve both HTML and JSON** by inspecting request
-   headers — a small pattern with a big payoff.
-3. **Express 5's async error forwarding** removes most try/catch noise; a
-   single central error handler keeps responses consistent.
-4. **CSP has real consequences** — inline handlers must move into external JS
-   files to comply with Helmet's defaults.
-5. **Tests are cheap insurance** — a throwaway database plus Supertest made it
-   safe to iterate on every route.
+1. **Mongoose schemas are the source of truth** for validation, defaults, and data shape.
+2. **One route set can serve both HTML and JSON** by inspecting request headers — a small pattern with a big payoff.
+3. **Express 5's async error forwarding** removes most try/catch noise; a single central error handler keeps responses consistent.
+4. **CSP has real consequences** — inline handlers must move into external JS files to comply with Helmet's defaults.
+5. **Tests are cheap insurance** — a throwaway database plus Supertest made it safe to iterate on every route.
 
 ---
 
 ## 🙏 Credits
 
-Built as part of the **Apna College Full Stack Web Development** course,
-Phase 09 — MongoDB with Express.
+Built as part of the **Apna College Full Stack Web Development** course, Phase 09 — MongoDB with Express.
 
-**Stack:** Node.js · Express 5 · MongoDB · Mongoose · EJS · Helmet · Morgan ·
-method-override · Supertest
+**Stack:** Node.js · Express 5 · MongoDB · Mongoose · EJS · Helmet · Morgan · method‑override · Supertest
