@@ -4,6 +4,7 @@ const methodOverride = require("method-override");
 const helmet = require("helmet");
 const morgan = require("morgan");
 const chatRoutes = require("./routes/chat.routes");
+const connectDB = require("./config/db");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
@@ -34,6 +35,18 @@ app.use(express.static(path.join(__dirname, "public"))); // css and js files, th
 
 app.get("/", (req, res) => {
   res.send("working root");
+});
+
+// Ensure MongoDB is connected before chat routes run. Locally server.js
+// connects at startup; on Vercel (serverless) this lazily connects once per
+// instance because src/app.js is the detected Express entrypoint.
+app.use("/chats", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
 });
 
 app.use("/chats", chatRoutes);
