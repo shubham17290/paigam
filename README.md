@@ -5,6 +5,9 @@
 > like, search, and delete chat messages through a clean web UI — every change
 > is persisted to MongoDB and reflected instantly on the main page.
 
+🌐 **Live Demo:** https://paigam-eight.vercel.app/chats ·
+📄 **Full Report:** [report.md](report.md)
+
 Built as **Phase 09 — MongoDB with Express** of the Apna College Full Stack
 Web Development course.
 
@@ -361,13 +364,20 @@ Runs the automated API suite (`node --test` + Supertest) — **17 tests** coveri
 
 ## 🌐 Deployment
 
+**Live:** https://paigam-eight.vercel.app/chats (Vercel, serverless)
+
 1. Create a free cluster on [MongoDB Atlas](https://www.mongodb.com/atlas),
    create a DB user, and allow network access (`0.0.0.0/0` for most PaaS
    deploys).
-2. Deploy this repo on [Render](https://render.com) / Railway as a Web Service
-   with start command `npm start`.
-3. Set environment variables `MONGO_URI` (your Atlas connection string) and
-   `PORT` (usually provided by the platform).
+2. **Vercel (current production):** the repo is Git-connected, so every push
+   to `main` deploys automatically. `vercel.json` treats `src/app.js` as the
+   Express function and bundles `src/**` (views + static assets). Set the
+   `MONGO_URI` environment variable in the Vercel project settings — without
+   it the app falls back to `127.0.0.1` and fails. The MongoDB connection is
+   cached/lazily opened per serverless invocation.
+3. **Render/Railway (alternative):** deploy as a Web Service with start
+   command `npm start` and the same `MONGO_URI` environment variable
+   (`PORT` is provided by the platform).
 
 ---
 
