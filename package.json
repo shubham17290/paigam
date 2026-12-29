@@ -1,7 +1,7 @@
 {
   "name": "paigam",
   "version": "1.0.0",
-  "description": "Paigam — Professional WhatsApp-style chat CRUD app with Express, EJS, MongoDB, and 17 automated tests. Live at: https://paigam-eight.vercel.app",
+  "description": "Paigam — WhatsApp-style chat CRUD app with Express 5, EJS, MongoDB/Mongoose, and 17 automated tests. Live at: https://paigam-eight.vercel.app",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -15,10 +15,12 @@
     "express",
     "ejs",
     "mongodb",
-    "mongoose"
+    "mongoose",
+    "nodejs",
+    "rest-api"
   ],
   "license": "ISC",
-  "author": "shubham17290",
+  "author": "Shubham Maurya",
   "engines": {
     "node": ">=22"
   },

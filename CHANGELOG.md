@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- README rewritten from a project-report format into a professional project
+  README (overview, features, architecture, API reference, deployment);
+  fixed the duplicated deployment/environment section and documented the
+  actual Vercel deployment.
+- `package.json` metadata: author name and keywords completed.
+
+### Added
+
+- `.editorconfig` and `.github/CODEOWNERS`.
+- `.env.example` now documents `TEST_MONGO_URI` alongside `PORT`/`MONGO_URI`.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added
